@@ -1,0 +1,4 @@
+/*
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer

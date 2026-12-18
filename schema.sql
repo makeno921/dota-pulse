@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY,
+  username TEXT NOT NULL UNIQUE,
+  password TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS news (
+  id INTEGER PRIMARY KEY,
+  url TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  published TEXT NOT NULL,
+  topic TEXT NOT NULL,
+  spoiler INTEGER NOT NULL CHECK(spoiler IN (0,1))
+);
+CREATE TABLE IF NOT EXISTS favorites (
+  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  news_id INTEGER REFERENCES news(id) ON DELETE CASCADE,
+  PRIMARY KEY (user_id, news_id)
+);
+CREATE TABLE IF NOT EXISTS actions (
+  id INTEGER PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  news_id INTEGER NOT NULL REFERENCES news(id) ON DELETE CASCADE,
+  opened TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS news_date ON news(published DESC, id DESC);
+CREATE INDEX IF NOT EXISTS news_topic_date ON news(topic,published DESC,id DESC);
+CREATE INDEX IF NOT EXISTS action_time ON actions(opened);

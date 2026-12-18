@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Драфт — новости Dota 2</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><div class="frame bar"><a class="brand" href="/">◆ ДРАФТ</a><nav aria-label="Разделы"><button id="feed">Лента</button><button id="saved">Избранное</button><button id="account">Войти</button></nav></div></header>
+  <main class="frame">
+    <section class="hero"><p>DOTA 2 / НОВОСТИ</p><h1>Держи руку<br>на пульсе игры.</h1><p>Патчи, турниры и составы в одной ленте.</p></section>
+    <section class="toolbar" aria-label="Настройки ленты">
+      <label class="switch"><input id="safe" type="checkbox" checked> Без спойлеров</label>
+      <input id="query" type="search" aria-label="Поиск по новостям" placeholder="Поиск по новостям">
+      <select id="topic" aria-label="Рубрика"><option value="">Все рубрики</option><option value="matches">Турниры</option><option value="patches">Патчи</option><option value="teams">Составы</option><option value="other">Другое</option></select>
+    </section>
+    <div class="section-title"><h2 id="view">Последние новости</h2><p id="status" role="status"></p></div>
+    <div id="list" class="grid"></div><button id="more" hidden>Ещё новости</button>
+  </main>
+  <dialog id="dialog"><form id="auth">
+    <button class="close" type="button" aria-label="Закрыть">×</button><h2 id="auth-title">Вход</h2>
+    <label>Логин<input name="username" required minlength="3" maxlength="24" autocomplete="username"></label>
+    <label>Пароль<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="current-password"></label>
+    <p id="auth-status" role="status"></p><button id="submit">Войти</button><button id="toggle" type="button">Создать аккаунт</button>
+  </form></dialog>
+</body>
+</html>
