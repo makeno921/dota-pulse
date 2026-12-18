@@ -6,6 +6,7 @@ const unhex = value => Uint8Array.from(value.match(/../g), part => parseInt(part
 const cache = new Map();
 const cookie = 'Path=/; HttpOnly; SameSite=Lax';
 const topics = new Set(['matches','teams','patches','other']);
+let nextRefresh = 0;
 const headers = {'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
 const json = (body,status=200,extra={}) => Response.json(body,{status,headers:{...headers,'Cache-Control':'no-store',...extra}});
 
@@ -110,7 +111,15 @@ async function handle(request,env) {
 }
 
 export default {
-  async fetch(request,env) {
+  async fetch(request,env,context) {
+    if (env.RSS_ON_REQUEST === '1' && context && request.method === 'GET' &&
+        new URL(request.url).pathname === '/api/news' && Date.now() >= nextRefresh) {
+      nextRefresh = Date.now()+900000;
+      context.waitUntil(refresh(env.DB).then(count => {
+        cache.clear();
+        console.log(JSON.stringify({event:'rss_import',count}));
+      }).catch(error => console.error(JSON.stringify({event:'rss_failure',error:error.message}))));
+    }
     try { return await handle(request,env); }
     catch (error) {
       console.error(JSON.stringify({event:'request_failed',error:error.message}));
