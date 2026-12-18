@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: dota-pulse
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn 'app:create_app()' --workers 1 --threads 4 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PUBLIC_HTTPS
+        value: '1'

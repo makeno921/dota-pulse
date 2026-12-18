@@ -1,18 +1,2 @@
-
-> dota-pulse@1.0.0 test
-> node --test
-
-(node:27760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-✔ RSS: filtering, entity decoding, spoiler detection and invalid input (0.5775ms)
-✔ integration: health, auth, filtering, favorites, analytics, static UI (47.0127ms)
-✔ load: 120 API requests at a concurrency of 12 (7.1797ms)
-ℹ 120/120 HTTP 200-equivalent responses; in-process p95 1.57 ms
-ℹ tests 3
-ℹ suites 0
-ℹ pass 3
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 186.2739
+.......                                                                  [100%]
+7 passed in 2.00s

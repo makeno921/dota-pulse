@@ -5,16 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Драфт — новости Dota 2</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/features.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <header><div class="frame bar"><a class="brand" href="/">◆ ДРАФТ</a><nav aria-label="Разделы"><button id="feed">Лента</button><button id="saved">Избранное</button><button id="account">Войти</button></nav></div></header>
   <main class="frame">
-    <section class="hero"><p>DOTA 2 / НОВОСТИ</p><h1>Держи руку<br>на пульсе игры.</h1><p>Патчи, турниры и составы в одной ленте.</p></section>
+    <section class="hero"><p>DOTA 2 / НОВОСТИ</p><h1>Держи руку<br>на пульсе игры.</h1><p>Следи за командами, составами и главными темами недели.</p></section>
+    <nav class="features" aria-label="Обзоры">
+      <button id="dossier" aria-pressed="false">Досье команды</button>
+      <button id="transfers" aria-pressed="false">Трансферный радар</button>
+      <button id="pulse" aria-pressed="false">Пульс недели</button>
+    </nav>
     <section class="toolbar" aria-label="Настройки ленты">
-      <label class="switch"><input id="safe" type="checkbox" checked> Без спойлеров</label>
       <input id="query" type="search" aria-label="Поиск по новостям" placeholder="Поиск по новостям">
       <select id="topic" aria-label="Рубрика"><option value="">Все рубрики</option><option value="matches">Турниры</option><option value="patches">Патчи</option><option value="teams">Составы</option><option value="other">Другое</option></select>
+      <select id="team" aria-label="Команда" hidden></select>
+      <select id="transfer-status" aria-label="Статус сообщения" hidden><option value="">Все статусы</option><option value="official">Официальное сообщение</option><option value="reported">Слух или сообщение СМИ</option><option value="unspecified">Статус не указан</option></select>
     </section>
     <div class="section-title"><h2 id="view">Последние новости</h2><p id="status" role="status"></p></div>
     <div id="list" class="grid"></div><button id="more" hidden>Ещё новости</button>
