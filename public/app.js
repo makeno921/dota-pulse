@@ -34,10 +34,10 @@ function showView(target,{team,topic}={}) {
   if (target !== view || team || topic) {
     $('query').value='';
     $('topic').value=topic || '';
+    $('team').value=team || '';
     $('transfer-status').value='';
   }
   view=target;
-  if (team) $('team').value=team;
   for (const id of featureIds) $(id).setAttribute('aria-pressed',String(id===view));
   $('query').hidden = !['feed','dossier','transfers'].includes(view);
   $('topic').hidden = !['feed','dossier'].includes(view);
